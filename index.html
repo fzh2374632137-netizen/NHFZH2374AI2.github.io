@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>健康顾问艾医生</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f7fb;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            padding: 40px 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #1f2a3e;
+            font-weight: 600;
+        }
+        .desc {
+            color: #4a5b6e;
+            margin-bottom: 2.5rem;
+            border-left: 4px solid #0088ff;
+            padding: 12px 16px;
+            text-align: left;
+            background: #f0f7ff;
+            border-radius: 12px;
+            line-height: 1.6;
+        }
+        .badge {
+            background: #eef2ff;
+            color: #1e40af;
+            border-radius: 99px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+        .intro-text {
+            color: #334155;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+        hr {
+            margin: 2rem 0;
+            border: none;
+            border-top: 1px solid #e2e8f0;
+        }
+        footer {
+            font-size: 0.75rem;
+            color: #7f8c9a;
+            margin-top: 2rem;
+        }
+        /* 放大悬浮按钮，确保可见 */
+        #coze-web-chat-launcher {
+            width: 65px !important;
+            height: 65px !important;
+            bottom: 40px !important;
+            right: 40px !important;
+            box-shadow: 0 8px 25px rgba(0, 102, 255, 0.35) !important;
+            border: 4px solid white !important;
+            z-index: 9999 !important; /* 确保按钮在最上层 */
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <span class="badge">🤖 健康顾问艾医生</span>
+    <h1>欢迎使用智能体</h1>
+    <div class="desc">
+        💡 点击右下角按钮即可开启对话<br>
+        📱 支持手机、电脑等多端访问<br>
+        💬 点击聊天窗口右上角的【+】号按钮，可随时刷新对话，开启全新咨询
+    </div>
+    <p class="intro-text">根据您自身情况，与艾医生展开健康咨询对话吧</p>
+    <hr>
+    <footer>
+        由 Coze Web SDK 驱动 · 仅用于内部实验
+    </footer>
+</div>
+
+<!-- 引入Coze SDK -->
+<script src="https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.19/libs/cn/index.js"></script>
+<!-- 确保SDK加载完成后初始化 -->
+<script>
+    // 等待页面和SDK完全加载
+    window.onload = function() {
+        // 生成唯一用户ID和会话ID（避免会话互通）
+        const timestamp = new Date().getTime();
+        const random = Math.random().toString(36).substring(2, 15);
+        const userId = `exp_user_${timestamp}_${random}`;
+        const sessionId = `exp_session_${timestamp}_${random}`;
+
+        // 清空缓存，确保初始化干净
+        localStorage.clear();
+        sessionStorage.clear();
+
+        try {
+            // 初始化Coze聊天窗口（参数完整且正确）
+            new CozeWebSDK.WebChatClient({
+                config: {
+                    bot_id: '7565095217398399014', // 你的新智能体ID
+                    user_id: userId, // 必传：唯一用户ID
+                    session_id: sessionId, // 必传：唯一会话ID
+                    region: 'cn' // 必传：国内区域
+                },
+                componentProps: {
+                    title: '健康顾问艾医生', // 聊天窗口标题
+                    showHistory: false, // 不显示历史记录
+                    persistSession: false, // 不持久化会话
+                    enableMemory: false, // 关闭记忆功能
+                    chatInputPlaceholder: '请描述你的健康问题，艾医生来为你解答...'
+                },
+                auth: {
+                    type: 'token',
+                    // 替换为你的实际token（已填好）
+                    token: 'pat_P480XOok6B1jp001khLFtCjluEE9m3fCp7hdUUYrHyebFK6wmrdd2YzBr6o9BV9A',
+                    onRefreshToken: function () {
+                        // 刷新token时返回相同值（保持一致）
+                        return 'pat_P480XOok6B1jp001khLFtCjluEE9m3fCp7hdUUYrHyebFK6wmrdd2YzBr6o9BV9A';
+                    }
+                }
+            });
+            console.log("艾医生智能体初始化成功！");
+        } catch (error) {
+            // 捕获错误并提示
+            console.error("初始化失败：", error);
+            alert("聊天窗口初始化失败，请检查网络或刷新页面！");
+        }
+    };
+</script>
+</body>
+</html>
